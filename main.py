@@ -28,7 +28,8 @@ process.stdin.on("end", () => {
 
 
 def main() -> None:
-    assert 1 <= len(CODE) <= 1000
+    # The judged text is the Node program itself, capped at 1000 chars.
+    assert 1 <= len(CODE) <= 1000 and "process.stdin" in CODE
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(CODE)
